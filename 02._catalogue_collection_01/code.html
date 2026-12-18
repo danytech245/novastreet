@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collection 01 — New STREET</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#141413',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C1C1A',
+        'light-on-primary-container': '#F3F0EE',
+        'light-secondary': '#2C694E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEEECB',
+        'light-on-secondary-container': '#003824',
+        'light-tertiary': '#9EF01A',
+        'light-on-tertiary': '#112000',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#F7F5F0',
+        'light-on-surface': '#1B1C19',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface-variant': '#464742',
+        'light-outline': '#767872',
+        'light-outline-variant': '#C7C7C0',
+        'light-inverse-surface': '#111111',
+        'light-inverse-on-surface': '#F2F1EC',
+        'dark-primary': '#C9C6C4',
+        'dark-on-primary': '#31302F',
+        'dark-primary-container': '#141413',
+        'dark-on-primary-container': '#F3F0EE',
+        'dark-secondary': '#95D4B3',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#12533A',
+        'dark-on-secondary-container': '#B1F0CE',
+        'dark-tertiary': '#8EDC00',
+        'dark-on-tertiary': '#203600',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface-variant': '#C7C7C0',
+        'dark-outline': '#90918B',
+        'dark-outline-variant': '#464742',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '0px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '900' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Bandeau supérieur -->
+    <div class="w-full h-8 bg-light-inverse-surface text-light-inverse-on-surface flex items-center justify-center px-gutter-lg">
+      <p data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider text-center truncate">
+        DROP 01 DISPONIBLE — LIVRAISON OFFERTE DÈS 100€
+      </p>
+    </div>
+
+    <!-- Header identique -->
+    <header class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl h-14 flex items-center justify-between gap-gutter-md">
+        <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="../accueil/Accueil.html" class="font-headline text-headline-md text-light-on-surface tracking-tight uppercase">
+          New STREET
+        </a>
+
+        <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="Catalogue.html?filter=new" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:underline">Nouveautés</a>
+          <a href="Catalogue.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface underline underline-offset-4">Collection</a>
+          <a href="../accueil/Accueil.html#univers" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:underline">L&#39;Univers</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="Catalogue.html" aria-label="Rechercher dans la collection" class="hidden md:inline-flex items-center justify-center w-9 h-9 text-light-on-surface hover:bg-light-surface-container rounded-full transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+          </a>
+          <a href="../panier/Panier.html" aria-label="Voir le panier" class="inline-flex items-center gap-gutter-xs font-mono text-mono-md text-light-on-surface hover:opacity-75 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span class="tabular-nums">[ <span id="header-cart-count">2</span> ]</span>
+          </a>
+        </div>
+      </div>
+
+      <nav id="mobile-menu-drawer" hidden aria-label="Menu mobile" class="md:hidden bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+        <a href="../accueil/Accueil.html" class="font-title text-title-md text-light-on-surface py-gutter-xs border-b border-light-outline-variant">Accueil</a>
+        <a href="Catalogue.html?filter=new" class="font-title text-title-md text-light-on-surface py-gutter-xs border-b border-light-outline-variant">Nouveautés</a>
+        <a href="Catalogue.html" class="font-title text-title-md text-light-on-surface py-gutter-xs border-b border-light-outline-variant">Collection 01</a>
+        <a href="../accueil/Accueil.html#univers" class="font-title text-title-md text-light-on-surface py-gutter-xs border-b border-light-outline-variant">L&#39;Univers</a>
+        <a href="../panier/Panier.html" class="font-title text-title-md text-light-on-surface py-gutter-xs">Panier</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <!-- En-tête de collection -->
+      <section class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl pt-gutter-xl pb-gutter-lg">
+        <nav aria-label="Fil d&#39;Ariane" class="font-mono text-label-sm text-light-on-surface-variant mb-gutter-sm">
+          <a href="../accueil/Accueil.html" class="hover:underline">Accueil</a>
+          <span aria-hidden="true"> / </span>
+          <span class="text-light-on-surface">Collection</span>
+        </nav>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-sm">
+          <div>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface uppercase">
+              COLLECTION 01
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+              Essentiels urbains en coton lourd 420g et nylon technique — série limitée.
+            </p>
+          </div>
+          <span id="collection-count" class="font-mono text-label-md text-light-on-surface-variant tabular-nums shrink-0">
+            12 pièces
+          </span>
+        </div>
+      </section>
+
+      <!-- Barre de filtres & tri (Sticky au défilement) -->
+      <div class="sticky top-0 z-20 bg-light-surface border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+          <!-- Pilules défilantes -->
+          <div id="filter-pills" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+            <button type="button" data-cat="all" aria-pressed="true" class="filter-pill shrink-0 inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary border border-light-primary px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change">
+              Tout
+            </button>
+            <button type="button" data-cat="hoodies" aria-pressed="false" class="filter-pill shrink-0 inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change hover:border-light-primary">
+              Hoodies
+            </button>
+            <button type="button" data-cat="tshirts" aria-pressed="false" class="filter-pill shrink-0 inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change hover:border-light-primary">
+              T-shirts
+            </button>
+            <button type="button" data-cat="accessoires" aria-pressed="false" class="filter-pill shrink-0 inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change hover:border-light-primary">
+              Accessoires
+            </button>
+          </div>
+
+          <!-- Tri -->
+          <div class="shrink-0 flex items-center gap-gutter-xs">
+            <label for="sort-select" class="sr-only">Trier par</label>
+            <select id="sort-select" class="rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md py-gutter-sm pl-gutter-md pr-gutter-xl focus:border-light-primary focus:ring-0">
+              <option value="featured">Trier : Nouveautés</option>
+              <option value="price-asc">Prix : Croissant</option>
+              <option value="price-desc">Prix : Décroissant</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grille produits (2 cols mobile, 4 cols desktop) -->
+      <section class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl py-gutter-xl">
+        <div id="product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md md:gap-gutter-xl items-stretch">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Pagination / Fin de liste -->
+        <div class="mt-section pt-gutter-xl border-t border-light-outline-variant flex flex-col items-center gap-gutter-md">
+          <p id="pagination-status" class="font-mono text-label-md text-light-on-surface-variant tabular-nums">
+            12 sur 12 produits affichés
+          </p>
+          <button id="back-to-top" type="button" class="inline-flex items-center gap-gutter-xs rounded-full border border-light-primary bg-transparent text-light-primary px-gutter-xl py-gutter-sm font-label text-label-md uppercase hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+            <span>Retour en haut</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer identique -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-wrap items-center gap-gutter-xl">
+          <a href="Catalogue.html" class="font-label text-label-md text-light-on-surface hover:underline">Contact</a>
+          <a href="../panier/Panier.html" class="font-label text-label-md text-light-on-surface hover:underline">Livraison</a>
+          <a href="../panier/Panier.html" class="font-label text-label-md text-light-on-surface hover:underline">Retours</a>
+          <a href="#instagram" class="font-label text-label-md text-light-on-surface hover:underline">Instagram / TikTok</a>
+        </div>
+        <p class="font-mono text-label-sm text-light-on-surface-variant">
+          © 2026 New STREET — Tous droits réservés
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script data-stitch-original-script="dac53cda18fa3fb8===../../images/prod_hoodie_black.jpg|||2761e7519198ef2e===../../images/prod_tee_concrete.jpg|||cec870b38520bcf3===../../images/prod_cargo_olive.jpg|||9547e95a7409997f===../../images/prod_crossbody_bag.jpg|||6f20b94d918bc943===../../images/prod_zip_hoodie.jpg|||dac8cc599a5a067b===../../images/prod_tee_acid.jpg|||8b54fc2795ec00e6===../../images/prod_beanie_black.jpg|||8627bae8cbcbb6af===../../images/prod_hoodie_detail.jpg|||2761e7519198ef2e===../../images/prod_tee_concrete.jpg|||9547e95a7409997f===../../images/prod_crossbody_bag.jpg|||6f20b94d918bc943===../../images/prod_zip_hoodie.jpg|||dac8cc599a5a067b===../../images/prod_tee_acid.jpg">
+    (function() {
+      var products = [
+        { id: 'hoodie-asphalt', name: 'Hoodie Asphalt 420g', cat: 'hoodies', price: 120, badge: 'NEW', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCdY7pcekBMBtQhHRf5qowkad0VIc21IXkroN4szPYnCPcCYPoCMg_jMMfBgjBSEJaVhf4tY499WsoEUwqV_-flv4sN4C6EjPf4nxf_NJHhhTLQ92hX8U0uqC3Jou7_FIYb2xOeXQ1Rq8YOqQxtZjZOMhRIcDpcarC9CHodfd5eWqtxGVnguzCcV4Hnh967vLefgHOx0jhPEIvM6-4MMGIC555nI4ShoBbpzP6zvpxF4UNZtht9-V92hQkW', colors: ['bg-light-primary', 'bg-light-surface-container-highest'] },
+        { id: 'tee-beton', name: 'T-shirt Oversize Béton', cat: 'tshirts', price: 55, badge: 'NEW', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCXmnCbgY8vWQ-ZXgblkTrPj0YLC77sL52XMCkl05y4G6oCTqdTRJLePRi4hHzSi77X-POzekOhZoNkqXEHCdStdgVecFCDnOee-1UyfZYLOueSFB9GCc53TeujLILMx8SLcVFH_x7SnMzXz3hW13vn0APGlRpdwRiapry1IZkCnbB64tSQKv-u7m5Xqv9NBeXur-RhBaFJK0eI9tHBrmiktPZr1lOJ5C635chv5Ra-Tj4AQyow9HvPlHuTMg', colors: ['bg-light-outline', 'bg-light-primary'] },
+        { id: 'cargo-ripstop', name: 'Cargo Ripstop Technique', cat: 'hoodies', price: 110, badge: '', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDgOBj9iOHyujIfFd7tSJ7lqjt_R02EtQJC517ftJexfOHZIS3due7vjBadOH1JstUb2GzHmP9tcF_2AZyRzT89rGBQqEiuqowtzH5xzEO_-youvgmNsS_D8TvNqg1bM8egmXYaw6T_VJC6nI7LGBrvrr93bqsrGHDEIwUKxER8JVPIu9M8zKccpkMmrRm5qLQE3vGcF-oGCvdNYzEiUYYWff0FVjDe56lN9kyiNThIi07Cxmu-X4tdrkI', colors: ['bg-light-secondary', 'bg-light-primary'] },
+        { id: 'sacoche-crossbody', name: 'Sacoche Crossbody Nylon', cat: 'accessoires', price: 65, badge: 'NEW', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCpSIigXGhRN_5JJ3-x4qGJEpttmuPLTaC6vDI4u-9V40SEEsXjD8G4WDFVH0cESdG5Ol4AskhxlAi2gSnzxpzHrvcG1iPdCI1Pk0ZQwrnBIXhpLLTR7556nQ3yk3dmrewiaehQ75fCvQNG-5uld2ad68U1lR9vdMQ74TGYaqI9FxwaexOoMgZ2IG8rX0wBMi71-zIVKGYI1ZPEepO5Sfm5M_eoGAihQDs9vVzjFsB_S5_Pgqv1ofNUmGW-tQM', colors: ['bg-light-primary'] },
+        { id: 'zip-hoodie-charcoal', name: 'Zip Hoodie Charcoal', cat: 'hoodies', price: 130, badge: '', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD46jTxkJcBsKnbuvnS0KlqpVk_IJBJ60GhbZYBucWRHdTAFo4PP_i4A3bKv1DW69HXjxXNlHMCghyRIXWgS86Lewnx_0fyhp633QJkKGYBdswtROl_S9AlJ9pmKoiuPjECbYABi6pzFwSvpTwVoUVrrLWVcSBASLQsL3YW712UP3WJ1FB5v5zoXL01O_pmrM5SYahDKe80uMJVEZ4LZIur4y-SgN4MJEdSy2zJxFk0dkSk9qwW9-CAGA', colors: ['bg-light-on-surface-variant', 'bg-light-primary'] },
+        { id: 'tee-acid-pulse', name: 'T-shirt Graphic Pulse', cat: 'tshirts', price: 60, badge: 'NEW', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB58mZS9n5aPgOAVKRVl6HI1QgdixEjWxzB6vCDaTCT8M_K5cxjjNC1-u7lcjW9GB99oUJYmG_lTyRFqPHuS1kutxqVp2IYYo4EsTmI5lRVH6PSJV1Kw7AoYsQAhRnI0f-5fv9E6dVzCzphbG8iMH4JbiGycPtML0sQsCAKdep-OIEFzA2KtmB_CFIbVoW-ikwCyZhHqUOYJAnE1WjCMw1qyfVWPGRzKUPJSTFXGGh5Xe8ZC_v9yS_m', colors: ['bg-light-surface-container-lowest', 'bg-light-primary'] },
+        { id: 'bonnet-cotele', name: 'Bonnet Côtelé Dock', cat: 'accessoires', price: 20, badge: '', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDyFV5f0HldXa0agMndKvFDmnpt6YAOVID7VVUlYh_HEHTl0IkKtQS7xx-AgeezHB9sKdzi5hSxmvOr1h2ty_1DU0ijezYn1IAXDpaBs9mfwNsAYI8ecdJ-NZ6pz8mlSBqi6nJ-FkHbIsdZ65uBoSE2iepWhDUsdAoB7YeaUZrWztlByx69Lvs8Bvmw-MTI5vrIGaoEyh-v-KFl76zaRRIxW1hdJxse30tnrP7KuEaaHM9HyRb0ZpXo0-5BsA', colors: ['bg-light-primary', 'bg-light-secondary'] },
+        { id: 'hoodie-raw-cut', name: 'Hoodie Raw Cut 450g', cat: 'hoodies', price: 125, badge: 'SOLD OUT', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3rr1gHLjhf_UAEiu8kxYCsgdGVHiwSvvmLMz3yt3pV7vwRQ6s-u-93mhShJiT5AUX0gxci5l6b7PbYoUEututORbiEU_KkBwmmjhhWYxcGRX6Pc4HNPxNVyftbWgpweI453iuyymcKsN8PkXfMcC23eW1rJr3QbfaJMgdVohTanYtUuEELODAKEY8pHhWY7nbzgtb6KWe-flie-JKLXG7saFsmUbF2JHsjK4zjHEY6HWd4EIJbcPFMb4YWjs', colors: ['bg-light-primary'] },
+        { id: 'tee-boxy-obsidian', name: 'T-shirt Boxy Obsidian', cat: 'tshirts', price: 50, badge: '', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCXmnCbgY8vWQ-ZXgblkTrPj0YLC77sL52XMCkl05y4G6oCTqdTRJLePRi4hHzSi77X-POzekOhZoNkqXEHCdStdgVecFCDnOee-1UyfZYLOueSFB9GCc53TeujLILMx8SLcVFH_x7SnMzXz3hW13vn0APGlRpdwRiapry1IZkCnbB64tSQKv-u7m5Xqv9NBeXur-RhBaFJK0eI9tHBrmiktPZr1lOJ5C635chv5Ra-Tj4AQyow9HvPlHuTMg', colors: ['bg-light-primary', 'bg-light-outline'] },
+        { id: 'sacoche-utility', name: 'Pochette Utility Belt', cat: 'accessoires', price: 45, badge: '', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCpSIigXGhRN_5JJ3-x4qGJEpttmuPLTaC6vDI4u-9V40SEEsXjD8G4WDFVH0cESdG5Ol4AskhxlAi2gSnzxpzHrvcG1iPdCI1Pk0ZQwrnBIXhpLLTR7556nQ3yk3dmrewiaehQ75fCvQNG-5uld2ad68U1lR9vdMQ74TGYaqI9FxwaexOoMgZ2IG8rX0wBMi71-zIVKGYI1ZPEepO5Sfm5M_eoGAihQDs9vVzjFsB_S5_Pgqv1ofNUmGW-tQM', colors: ['bg-light-primary'] },
+        { id: 'hoodie-concrete-wash', name: 'Hoodie Concrete Wash', cat: 'hoodies', price: 115, badge: '', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD46jTxkJcBsKnbuvnS0KlqpVk_IJBJ60GhbZYBucWRHdTAFo4PP_i4A3bKv1DW69HXjxXNlHMCghyRIXWgS86Lewnx_0fyhp633QJkKGYBdswtROl_S9AlJ9pmKoiuPjECbYABi6pzFwSvpTwVoUVrrLWVcSBASLQsL3YW712UP3WJ1FB5v5zoXL01O_pmrM5SYahDKe80uMJVEZ4LZIur4y-SgN4MJEdSy2zJxFk0dkSk9qwW9-CAGA', colors: ['bg-light-outline', 'bg-light-primary'] },
+        { id: 'tee-studio-chalk', name: 'T-shirt Studio Chalk', cat: 'tshirts', price: 55, badge: '', img: 'https://lh3.googleusercontent.com/aida/ALJJyrB58mZS9n5aPgOAVKRVl6HI1QgdixEjWxzB6vCDaTCT8M_K5cxjjNC1-u7lcjW9GB99oUJYmG_lTyRFqPHuS1kutxqVp2IYYo4EsTmI5lRVH6PSJV1Kw7AoYsQAhRnI0f-5fv9E6dVzCzphbG8iMH4JbiGycPtML0sQsCAKdep-OIEFzA2KtmB_CFIbVoW-ikwCyZhHqUOYJAnE1WjCMw1qyfVWPGRzKUPJSTFXGGh5Xe8ZC_v9yS_m', colors: ['bg-light-surface-container-lowest'] }
+      ];
+
+      var activeCat = 'all';
+      var activeSort = 'featured';
+
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlCat = params.get('cat');
+        if (urlCat && ['hoodies', 'tshirts', 'accessoires'].indexOf(urlCat) !== -1) {
+          activeCat = urlCat;
+        }
+      } catch (e) {}
+
+      var grid = document.getElementById('product-grid');
+      var countEl = document.getElementById('collection-count');
+      var statusEl = document.getElementById('pagination-status');
+      var pills = document.querySelectorAll('.filter-pill');
+      var sortSelect = document.getElementById('sort-select');
+
+      function updatePills() {
+        pills.forEach(function(pill) {
+          var isSelected = pill.getAttribute('data-cat') === activeCat;
+          pill.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            pill.className = 'filter-pill shrink-0 inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary border border-light-primary px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change';
+          } else {
+            pill.className = 'filter-pill shrink-0 inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change hover:border-light-primary';
+          }
+        });
+      }
+
+      function renderGrid() {
+        var list = products.filter(function(p) {
+          return activeCat === 'all' || p.cat === activeCat;
+        });
+        if (activeSort === 'price-asc') {
+          list.sort(function(a, b) { return a.price - b.price; });
+        } else if (activeSort === 'price-desc') {
+          list.sort(function(a, b) { return b.price - a.price; });
+        }
+
+        grid.innerHTML = list.map(function(p) {
+          var badgeHtml = '';
+          if (p.badge === 'NEW') {
+            badgeHtml = '<span class="absolute top-gutter-sm left-gutter-sm bg-light-tertiary text-light-on-tertiary rounded-full px-gutter-sm py-gutter-xs font-mono text-label-sm uppercase">NEW</span>';
+          } else if (p.badge === 'SOLD OUT') {
+            badgeHtml = '<span class="absolute top-gutter-sm left-gutter-sm bg-light-inverse-surface text-light-inverse-on-surface rounded-full px-gutter-sm py-gutter-xs font-mono text-label-sm uppercase">SOLD OUT</span>';
+          }
+          var dotsHtml = p.colors.map(function(c) {
+            return '<span class="w-3 h-3 rounded-full ' + c + ' border border-light-outline-variant"></span>';
+          }).join('');
+
+          return (
+            '<a href="../fiche-produit/FicheProduit.html?id=' + p.id + '" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-none transition-colors duration-state-change hover:border-light-primary">' +
+              '<div class="relative aspect-[4/5] w-full bg-light-surface-container overflow-hidden">' +
+                '<img src="' + p.img + '" alt="' + p.name + '" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">' +
+                badgeHtml +
+              '</div>' +
+              '<div class="p-gutter-md flex flex-col flex-1 justify-between gap-gutter-xs">' +
+                '<div class="flex items-start justify-between gap-gutter-sm">' +
+                  '<h2 data-design-text-token="title-md" class="font-title text-body-md md:text-title-md font-semibold text-light-on-surface group-hover:underline">' + p.name + '</h2>' +
+                  '<span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums shrink-0">' + p.price + '€</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-gutter-xs pt-gutter-xs">' + dotsHtml + '</div>' +
+              '</div>' +
+            '</a>'
+          );
+        }).join('');
+
+        countEl.textContent = list.length + ' pièces';
+        statusEl.textContent = list.length + ' sur ' + list.length + ' produits affichés';
+      }
+
+      pills.forEach(function(pill) {
+        pill.addEventListener('click', function() {
+          activeCat = pill.getAttribute('data-cat');
+          updatePills();
+          renderGrid();
+        });
+      });
+
+      sortSelect.addEventListener('change', function() {
+        activeSort = sortSelect.value;
+        renderGrid();
+      });
+
+      document.getElementById('back-to-top').addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Mobile menu
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var menuDrawer = document.getElementById('mobile-menu-drawer');
+      if (menuBtn && menuDrawer) {
+        menuBtn.addEventListener('click', function() {
+          var isHidden = menuDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            menuDrawer.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            menuDrawer.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Cart count sync
+      try {
+        var raw = localStorage.getItem('newstreet_cart_v1');
+        if (raw) {
+          var items = JSON.parse(raw);
+          var count = items.reduce(function(sum, i) { return sum + (i.qty || 1); }, 0);
+          document.getElementById('header-cart-count').textContent = String(count);
+        }
+      } catch (e) {}
+
+      updatePills();
+      renderGrid();
+    })();
+  </script>
+
+
+</body></html>

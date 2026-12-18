@@ -1,0 +1,497 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Votre Panier — New STREET</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#141413',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C1C1A',
+        'light-on-primary-container': '#F3F0EE',
+        'light-secondary': '#2C694E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEEECB',
+        'light-on-secondary-container': '#003824',
+        'light-tertiary': '#9EF01A',
+        'light-on-tertiary': '#112000',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#F7F5F0',
+        'light-on-surface': '#1B1C19',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface-variant': '#464742',
+        'light-outline': '#767872',
+        'light-outline-variant': '#C7C7C0',
+        'light-inverse-surface': '#111111',
+        'light-inverse-on-surface': '#F2F1EC',
+        'dark-primary': '#C9C6C4',
+        'dark-on-primary': '#31302F',
+        'dark-primary-container': '#141413',
+        'dark-on-primary-container': '#F3F0EE',
+        'dark-secondary': '#95D4B3',
+        'dark-on-secondary': '#003824',
+        'dark-secondary-container': '#12533A',
+        'dark-on-secondary-container': '#B1F0CE',
+        'dark-tertiary': '#8EDC00',
+        'dark-on-tertiary': '#203600',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface-variant': '#C7C7C0',
+        'dark-outline': '#90918B',
+        'dark-outline-variant': '#464742',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '0px',
+        'md': '4px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-1.2px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '900' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '800' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800;900&amp;family=Commissioner:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Bandeau supérieur -->
+    <div class="w-full h-8 bg-light-inverse-surface text-light-inverse-on-surface flex items-center justify-center px-gutter-lg">
+      <p data-design-text-token="label-sm" class="font-mono text-label-sm uppercase tracking-wider text-center truncate">
+        DROP 01 DISPONIBLE — LIVRAISON OFFERTE DÈS 100€
+      </p>
+    </div>
+
+    <!-- Header identique -->
+    <header class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl h-14 flex items-center justify-between gap-gutter-md">
+        <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 text-light-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="../accueil/Accueil.html" class="font-headline text-headline-md text-light-on-surface tracking-tight uppercase">
+          New STREET
+        </a>
+
+        <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../catalogue/Catalogue.html?filter=new" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:underline">Nouveautés</a>
+          <a href="../catalogue/Catalogue.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:underline">Collection</a>
+          <a href="../accueil/Accueil.html#univers" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface hover:underline">L&#39;Univers</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="../catalogue/Catalogue.html" aria-label="Rechercher dans la collection" class="hidden md:inline-flex items-center justify-center w-9 h-9 text-light-on-surface hover:bg-light-surface-container rounded-full transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+          </a>
+          <a href="Panier.html" aria-label="Voir le panier" class="inline-flex items-center gap-gutter-xs font-mono text-mono-md text-light-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span class="tabular-nums">[ <span id="header-cart-count">2</span> ]</span>
+          </a>
+        </div>
+      </div>
+
+      <nav id="mobile-menu-drawer" hidden aria-label="Menu mobile" class="md:hidden bg-light-surface border-t border-light-outline-variant px-page-margin py-gutter-lg flex flex-col gap-gutter-md">
+        <a href="../accueil/Accueil.html" class="font-title text-title-md text-light-on-surface py-gutter-xs border-b border-light-outline-variant">Accueil</a>
+        <a href="../catalogue/Catalogue.html?filter=new" class="font-title text-title-md text-light-on-surface py-gutter-xs border-b border-light-outline-variant">Nouveautés</a>
+        <a href="../catalogue/Catalogue.html" class="font-title text-title-md text-light-on-surface py-gutter-xs border-b border-light-outline-variant">Collection 01</a>
+        <a href="../accueil/Accueil.html#univers" class="font-title text-title-md text-light-on-surface py-gutter-xs border-b border-light-outline-variant">L&#39;Univers</a>
+        <a href="Panier.html" class="font-title text-title-md text-light-on-surface py-gutter-xs">Panier</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin md:px-gutter-xl py-gutter-xl">
+      <!-- En-tête de page -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm pb-gutter-lg border-b border-light-outline-variant">
+        <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface uppercase tabular-nums">
+          VOTRE PANIER (<span id="cart-title-count">2</span>)
+        </h1>
+        <a href="../catalogue/Catalogue.html" class="font-label text-label-md text-light-on-surface underline hover:opacity-75">
+          Continuer mes achats
+        </a>
+      </div>
+
+      <!-- Barre d'incitation livraison -->
+      <div id="shipping-bar-container" class="my-gutter-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <p id="shipping-message" class="font-body text-body-md text-light-on-surface">
+            Plus que <span class="font-mono font-bold tabular-nums">25€</span> pour bénéficier de la livraison offerte
+          </p>
+          <span id="shipping-pct" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">75%</span>
+        </div>
+        <div class="w-full h-2 bg-light-surface-container-highest overflow-hidden">
+          <div id="shipping-progress" class="h-2 bg-light-secondary transition-all duration-surface-enter" style="width: 75%;"></div>
+        </div>
+      </div>
+
+      <!-- État Panier Vide -->
+      <div id="empty-cart-state" hidden class="py-section flex flex-col items-center text-center gap-gutter-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl my-gutter-xl">
+        <span class="material-symbols-outlined text-display-lg text-light-on-surface-variant" aria-hidden="true">shopping_bag</span>
+        <div class="flex flex-col gap-gutter-xs max-w-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface uppercase">Votre panier est vide</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Explorez les pièces du Drop 01 Concrete Pulse pour composer votre sélection.
+          </p>
+        </div>
+        <a href="../catalogue/Catalogue.html" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase hover:bg-light-primary-container transition-colors duration-state-change">
+          DÉCOUVRIR LA COLLECTION
+        </a>
+      </div>
+
+      <!-- Contenu Panier (Desktop 2 cols 65% / 35%) -->
+      <div id="cart-content" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start mt-gutter-lg">
+
+        <!-- Colonne gauche (65%): Liste des articles -->
+        <div class="md:col-span-8 flex flex-col gap-gutter-md">
+          <!-- Desktop Table Header -->
+          <div class="hidden md:grid grid-cols-12 gap-gutter-md pb-gutter-sm border-b border-light-outline-variant font-mono text-label-sm uppercase text-light-on-surface-variant">
+            <span class="col-span-6">Produit</span>
+            <span class="col-span-3 text-center">Quantité</span>
+            <span class="col-span-3 text-right">Total</span>
+          </div>
+
+          <!-- Items Container -->
+          <div id="cart-items-list" class="flex flex-col divide-y divide-light-outline-variant border-b border-light-outline-variant">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Colonne droite (35%): Récapitulatif structuré (#FFFFFF avec bordure 1px) -->
+        <aside class="md:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <h2 class="font-title text-title-lg text-light-on-surface uppercase">Récapitulatif</h2>
+
+          <!-- Code promo repliable -->
+          <details class="border-y border-light-outline-variant py-gutter-md">
+            <summary class="flex items-center justify-between cursor-pointer list-none font-label text-label-md text-light-on-surface">
+              <span>Code promo</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </summary>
+            <div class="pt-gutter-md flex gap-gutter-sm">
+              <input id="promo-input" type="text" placeholder="Ex: STREET10" class="flex-1 rounded-none border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-mono text-label-md focus:border-light-primary focus:ring-0">
+              <button id="promo-apply-btn" type="button" class="rounded-full border border-light-primary px-gutter-md py-gutter-sm font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors">OK</button>
+            </div>
+            <p id="promo-feedback" hidden class="font-mono text-label-sm text-light-secondary mt-gutter-xs"></p>
+          </details>
+
+          <div class="flex flex-col gap-gutter-sm font-body text-body-md">
+            <div class="flex items-center justify-between">
+              <span class="text-light-on-surface-variant">Sous-total</span>
+              <span id="summary-subtotal" class="font-mono text-mono-md tabular-nums">75€</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-light-on-surface-variant">Livraison</span>
+              <span id="summary-shipping" class="font-mono text-mono-md tabular-nums">Calculée à l&#39;étape suivante</span>
+            </div>
+            <div id="discount-row" hidden class="flex items-center justify-between text-light-secondary">
+              <span>Remise (-10%)</span>
+              <span id="summary-discount" class="font-mono text-mono-md tabular-nums">-0€</span>
+            </div>
+            <div class="border-t border-light-outline-variant pt-gutter-md mt-gutter-xs flex items-center justify-between">
+              <span class="font-title text-title-md font-bold text-light-on-surface">Total TTC</span>
+              <span id="summary-total" class="font-mono text-title-lg font-bold text-light-on-surface tabular-nums">75€</span>
+            </div>
+          </div>
+
+          <button id="checkout-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-lg uppercase tracking-wider transition-colors duration-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">COMMANDER</span>
+          </button>
+
+          <!-- Icônes de réassurance -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs text-light-on-surface-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">lock</span>
+              <span class="font-body text-body-md">Paiement sécurisé</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">autorenew</span>
+              <span class="font-body text-body-md">Retours gratuits sous 14 jours</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer identique -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-7xl mx-auto px-page-margin md:px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-wrap items-center gap-gutter-xl">
+          <a href="../catalogue/Catalogue.html" class="font-label text-label-md text-light-on-surface hover:underline">Contact</a>
+          <a href="Panier.html" class="font-label text-label-md text-light-on-surface hover:underline">Livraison</a>
+          <a href="Panier.html" class="font-label text-label-md text-light-on-surface hover:underline">Retours</a>
+          <a href="#instagram" class="font-label text-label-md text-light-on-surface hover:underline">Instagram / TikTok</a>
+        </div>
+        <p class="font-mono text-label-sm text-light-on-surface-variant">
+          © 2026 New STREET — Tous droits réservés
+        </p>
+      </div>
+    </footer>
+
+    <!-- Modal Confirmation Prototype -->
+    <div id="checkout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="checkout-title" class="fixed inset-0 z-50 bg-light-inverse-surface/75 flex items-center justify-center p-page-margin">
+      <div class="bg-light-surface-container-lowest border border-light-primary max-w-md w-full p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <h2 id="checkout-title" class="font-headline text-headline-md uppercase">Commande enregistrée</h2>
+          <button id="checkout-close" type="button" aria-label="Fermer" class="w-9 h-9 inline-flex items-center justify-center border border-light-outline-variant rounded-full">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant">
+          Merci ! Ceci est un prototype interactif New STREET : aucun paiement réel n&#39;est requis.
+        </p>
+        <a href="../catalogue/Catalogue.html" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase">
+          Retour au catalogue
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="2761e7519198ef2e===../../images/prod_tee_concrete.jpg|||8b54fc2795ec00e6===../../images/prod_beanie_black.jpg">
+    (function() {
+      var defaultCart = [
+        { id: 'tee-beton', name: 'T-shirt Oversize Béton', price: 55, size: 'M', color: 'Gris Béton', qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCXmnCbgY8vWQ-ZXgblkTrPj0YLC77sL52XMCkl05y4G6oCTqdTRJLePRi4hHzSi77X-POzekOhZoNkqXEHCdStdgVecFCDnOee-1UyfZYLOueSFB9GCc53TeujLILMx8SLcVFH_x7SnMzXz3hW13vn0APGlRpdwRiapry1IZkCnbB64tSQKv-u7m5Xqv9NBeXur-RhBaFJK0eI9tHBrmiktPZr1lOJ5C635chv5Ra-Tj4AQyow9HvPlHuTMg' },
+        { id: 'bonnet-cotele', name: 'Bonnet Côtelé Dock', price: 20, size: 'Unique', color: 'Noir Bitume', qty: 1, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDyFV5f0HldXa0agMndKvFDmnpt6YAOVID7VVUlYh_HEHTl0IkKtQS7xx-AgeezHB9sKdzi5hSxmvOr1h2ty_1DU0ijezYn1IAXDpaBs9mfwNsAYI8ecdJ-NZ6pz8mlSBqi6nJ-FkHbIsdZ65uBoSE2iepWhDUsdAoB7YeaUZrWztlByx69Lvs8Bvmw-MTI5vrIGaoEyh-v-KFl76zaRRIxW1hdJxse30tnrP7KuEaaHM9HyRb0ZpXo0-5BsA' }
+      ];
+
+      var cart = defaultCart.slice();
+      var promoApplied = false;
+
+      function loadCart() {
+        try {
+          var raw = localStorage.getItem('newstreet_cart_v1');
+          if (raw !== null) {
+            cart = JSON.parse(raw);
+          } else {
+            localStorage.setItem('newstreet_cart_v1', JSON.stringify(defaultCart));
+          }
+        } catch (e) {}
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem('newstreet_cart_v1', JSON.stringify(cart));
+        } catch (e) {}
+      }
+
+      function renderCart() {
+        var totalQty = cart.reduce(function(s, i) { return s + (i.qty || 1); }, 0);
+        document.getElementById('header-cart-count').textContent = String(totalQty);
+        document.getElementById('cart-title-count').textContent = String(totalQty);
+
+        var emptyEl = document.getElementById('empty-cart-state');
+        var contentEl = document.getElementById('cart-content');
+        var shippingContainer = document.getElementById('shipping-bar-container');
+
+        if (cart.length === 0) {
+          emptyEl.removeAttribute('hidden');
+          contentEl.setAttribute('hidden', '');
+          shippingContainer.setAttribute('hidden', '');
+          return;
+        }
+
+        emptyEl.setAttribute('hidden', '');
+        contentEl.removeAttribute('hidden');
+        shippingContainer.removeAttribute('hidden');
+
+        var subtotal = cart.reduce(function(s, i) { return s + (i.price * (i.qty || 1)); }, 0);
+        var freeThreshold = 100;
+        var remaining = Math.max(0, freeThreshold - subtotal);
+        var pct = Math.min(100, Math.round((subtotal / freeThreshold) * 100));
+
+        var shippingMsg = document.getElementById('shipping-message');
+        var shippingPct = document.getElementById('shipping-pct');
+        var shippingBar = document.getElementById('shipping-progress');
+
+        if (remaining > 0) {
+          shippingMsg.innerHTML = 'Plus que <span class="font-mono font-bold tabular-nums">' + remaining + '€</span> pour bénéficier de la livraison offerte';
+          shippingBar.className = 'h-2 bg-light-primary transition-all duration-surface-enter';
+        } else {
+          shippingMsg.textContent = 'Livraison offerte débloquée';
+          shippingBar.className = 'h-2 bg-light-secondary transition-all duration-surface-enter';
+        }
+        shippingPct.textContent = pct + '%';
+        shippingBar.style.width = pct + '%';
+
+        var discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
+        var total = subtotal - discount;
+
+        document.getElementById('summary-subtotal').textContent = subtotal + '€';
+        document.getElementById('summary-shipping').textContent = remaining === 0 ? 'Offerts' : 'Calculés à l\'étape suivante';
+        if (promoApplied) {
+          document.getElementById('discount-row').removeAttribute('hidden');
+          document.getElementById('summary-discount').textContent = '-' + discount + '€';
+        }
+        document.getElementById('summary-total').textContent = total + '€';
+
+        var listEl = document.getElementById('cart-items-list');
+        listEl.innerHTML = cart.map(function(item, idx) {
+          var lineTotal = item.price * item.qty;
+          return (
+            '<div class="py-gutter-lg grid grid-cols-12 gap-gutter-md items-center">' +
+              '<div class="col-span-8 md:col-span-6 flex items-center gap-gutter-md">' +
+                '<a href="../fiche-produit/FicheProduit.html?id=' + item.id + '" class="w-20 aspect-[4/5] bg-light-surface-container border border-light-outline-variant shrink-0 overflow-hidden">' +
+                  '<img src="' + item.img + '" alt="' + item.name + '" class="w-full h-full object-cover">' +
+                '</a>' +
+                '<div class="flex flex-col gap-gutter-xs">' +
+                  '<a href="../fiche-produit/FicheProduit.html?id=' + item.id + '" class="font-title text-title-md text-light-on-surface hover:underline">' + item.name + '</a>' +
+                  '<span class="font-mono text-label-sm text-light-on-surface-variant">Taille : ' + item.size + ' · ' + item.color + '</span>' +
+                  '<span class="font-mono text-label-md text-light-on-surface tabular-nums md:hidden">' + item.price + '€</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="col-span-4 md:col-span-3 flex items-center justify-end md:justify-center gap-gutter-sm">' +
+                '<div class="inline-flex items-center border border-light-outline-variant bg-light-surface-container-lowest">' +
+                  '<button type="button" data-action="dec" data-idx="' + idx + '" aria-label="Diminuer la quantité" class="w-8 h-8 inline-flex items-center justify-center font-mono text-mono-md hover:bg-light-surface-container">-</button>' +
+                  '<span class="w-8 text-center font-mono text-mono-md tabular-nums">' + item.qty + '</span>' +
+                  '<button type="button" data-action="inc" data-idx="' + idx + '" aria-label="Augmenter la quantité" class="w-8 h-8 inline-flex items-center justify-center font-mono text-mono-md hover:bg-light-surface-container">+</button>' +
+                '</div>' +
+                '<button type="button" data-action="del" data-idx="' + idx + '" aria-label="Supprimer l\'article" class="w-8 h-8 inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-error transition-colors">' +
+                  '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>' +
+                '</button>' +
+              '</div>' +
+              '<div class="hidden md:block md:col-span-3 text-right font-mono text-mono-md font-bold tabular-nums">' +
+                lineTotal + '€' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        listEl.querySelectorAll('button[data-action]').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var idx = parseInt(btn.getAttribute('data-idx'), 10);
+            var action = btn.getAttribute('data-action');
+            if (action === 'inc') {
+              cart[idx].qty += 1;
+            } else if (action === 'dec') {
+              if (cart[idx].qty > 1) cart[idx].qty -= 1;
+              else cart.splice(idx, 1);
+            } else if (action === 'del') {
+              cart.splice(idx, 1);
+            }
+            saveCart();
+            renderCart();
+          });
+        });
+      }
+
+      document.getElementById('promo-apply-btn').addEventListener('click', function() {
+        var val = (document.getElementById('promo-input').value || '').trim().toUpperCase();
+        var fb = document.getElementById('promo-feedback');
+        fb.removeAttribute('hidden');
+        if (val === 'STREET10') {
+          promoApplied = true;
+          fb.textContent = 'Code STREET10 appliqué (-10%)';
+          renderCart();
+        } else {
+          fb.textContent = 'Code invalide (essayez STREET10)';
+        }
+      });
+
+      var checkoutModal = document.getElementById('checkout-modal');
+      document.getElementById('checkout-btn').addEventListener('click', function() { checkoutModal.removeAttribute('hidden'); });
+      document.getElementById('checkout-close').addEventListener('click', function() { checkoutModal.setAttribute('hidden', ''); });
+      checkoutModal.addEventListener('click', function(e) { if (e.target === checkoutModal) checkoutModal.setAttribute('hidden', ''); });
+
+      // Mobile menu
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var menuDrawer = document.getElementById('mobile-menu-drawer');
+      if (menuBtn && menuDrawer) {
+        menuBtn.addEventListener('click', function() {
+          var isHidden = menuDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            menuDrawer.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            menuDrawer.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      loadCart();
+      renderCart();
+    })();
+  </script>
+
+
+</body></html>
